@@ -1,0 +1,47 @@
+{
+  "name": "jinkoujue",
+  "version": "1.0.0",
+  "description": "大六壬金口诀起盘：四柱、地分、将神、贵神、人元的零依赖实现，含真太阳时与太阳黄经推算",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./astro": "./src/astro/sun.mjs",
+    "./constants": "./src/core/constants.mjs"
+  },
+  "bin": {
+    "jinkoujue": "./cli.mjs"
+  },
+  "files": [
+    "src",
+    "web",
+    "docs",
+    "index.html",
+    "cli.mjs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node cli.mjs",
+    "demo": "node cli.mjs -a \"2003-12-30 11:20\" -d 酉",
+    "serve": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "大六壬",
+    "金口诀",
+    "六壬",
+    "起课",
+    "排盘",
+    "术数",
+    "干支",
+    "二十四节气",
+    "VSOP87",
+    "divination"
+  ],
+  "license": "MIT"
+}
