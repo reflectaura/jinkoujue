@@ -17,5 +17,9 @@
 - 命令行 `cli.mjs`、网页演示（`index.html`，可直接 GitHub Pages 发布）。
 - `node:test` 单元测试 21 项，覆盖课例与天文锚点。
 - `docs/algorithm.md`：每步推演依据、公式、课例逐条对照。
+- `serve.mjs` 增加 JSON 接口：`/api/health`、`GET|POST /api/chart`（`format=text` 可返回课盘文本），带 CORS 头，可作 AI 平台的工具端点。
+- `scripts/selfcheck.mjs`：一键自检 10 项（环境、日柱锚点、节气时刻、均时差、课例、口诀、真太阳时、文本输出），退出码即结果。
+- `docs/deploy.md`：从注册账号到 Pages 上线的完整步骤（三种上传方式、token 推送、排错表、自定义域名）。
+- `docs/integration.md`：平台能力对照（DeepSeek / 豆包·扣子 / 通义 / Kimi / ChatGPT / Claude / 小程序）、工具定义 JSON、五层联调清单。
 
 [1.0.0]: https://example.com/jinkoujue/releases/tag/v1.0.0

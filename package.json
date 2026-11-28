@@ -16,6 +16,7 @@
     "src",
     "web",
     "docs",
+    "scripts",
     "index.html",
     "cli.mjs",
     "README.md",
@@ -26,7 +27,8 @@
     "test": "node --test test/",
     "start": "node cli.mjs",
     "demo": "node cli.mjs -a \"2003-12-30 11:20\" -d 酉",
-    "serve": "node serve.mjs"
+    "serve": "node serve.mjs",
+    "selfcheck": "node scripts/selfcheck.mjs"
   },
   "engines": {
     "node": ">=18"
