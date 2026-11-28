@@ -2,8 +2,12 @@
 /**
  * 零依赖静态服务器 + JSON 接口，用于本地预览与给 AI 平台当工具调用。
  *
- *   node serve.mjs            # http://localhost:8080
+ *   node serve.mjs                     # http://127.0.0.1:8080，只监听本机
  *   node serve.mjs 3000
+ *   node serve.mjs 8080 0.0.0.0        # 显式暴露到局域网/公网（谨慎）
+ *
+ * 默认只绑定 127.0.0.1：接口不会被同网段其他设备访问，也不需要域名或备案。
+ * 要让手机、别的电脑或平台插件访问，才需要改成 0.0.0.0 并自行处理防火墙/HTTPS。
  *
  * 接口：
  *   GET  /api/health
@@ -20,6 +24,7 @@ import { formatText } from "./src/core/format.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const port = Number(process.argv[2] ?? process.env.PORT ?? 8080);
+const host = process.argv[3] ?? process.env.HOST ?? "127.0.0.1";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -160,9 +165,15 @@ const server = createServer(async (req, res) => {
   await serveStatic(req, res, url);
 });
 
-server.listen(port, () => {
-  console.log("金口诀演示：   http://localhost:" + port + "/");
-  console.log("JSON 接口：   http://localhost:" + port + "/api/chart?at=2024-06-01%2014:30&difeng=午&lon=116.4");
-  console.log("健康检查：   http://localhost:" + port + "/api/health");
+server.listen(port, host, () => {
+  const shown = host === "0.0.0.0" || host === "::" ? "localhost" : host;
+  console.log("金口诀演示：   http://" + shown + ":" + port + "/");
+  console.log("JSON 接口：   http://" + shown + ":" + port + "/api/chart?at=2024-06-01%2014:30&difeng=午&lon=116.4");
+  console.log("健康检查：   http://" + shown + ":" + port + "/api/health");
+  if (host === "0.0.0.0" || host === "::") {
+    console.log("警告：已监听所有网卡，同网段设备可访问；公网暴露请自行加防火墙与 HTTPS。");
+  } else {
+    console.log("仅本机可访问（" + host + "），其他设备与平台插件无法连接。");
+  }
   console.log("按 Ctrl+C 停止");
 });
