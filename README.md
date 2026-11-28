@@ -46,7 +46,7 @@ node serve.mjs 3000     # 指定端口
 
 发布到 GitHub Pages：仓库 **Settings → Pages → Source: Deploy from a branch → main / (root)**。
 由于页面用相对路径引用 `./src/`、`./web/`，从仓库根发布后可正常工作。
-从零注册账号到网页上线的完整步骤（含 token 推送、Pages 排错、自定义域名）见 **[docs/deploy.md](./docs/deploy.md)**。
+从零注册账号到网页上线的完整步骤（含 token 推送、Pages 排错、自定义域名，界面名称**中英对照**）见 **[docs/deploy.md](./docs/deploy.md)**。
 
 ### 2. 命令行
 

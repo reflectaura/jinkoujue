@@ -15,6 +15,25 @@
 
 起课六步：**起四柱 → 起地分 → 起将神 → 起贵神 → 起人元 → 起天干**。
 
+### 术语中英对照（Terminology）
+
+| 中文 | 英文 / 拼音 | 含义 |
+| --- | --- | --- |
+| 人元 | Ren Yuan (Human Origin) | 四课第一课，日干起地分支之天干 |
+| 贵神 | Gui Shen (Noble Spirit) | 四课第二课，十二贵神临地分 |
+| 将神 | Jiang Shen (General Spirit) | 四课第三课，月将加时数至地分 |
+| 地分 | Di Fen (Earth Position) | 四课第四课，问事方位或报数取支 |
+| 四柱 | Four Pillars | 年、月、日、时四组干支 |
+| 月将 / 月建 | Month General / Month Command | 月将按太阳过宫（中气换将）；月建按节气换月 |
+| 天乙贵人 | Tian Yi Noble | 日干所起的贵神起点，分昼贵、夜贵 |
+| 旬空 / 空亡 | Xun Kong (Void) | 日柱所在旬中缺的两个地支 |
+| 五鼠遁 / 五虎遁 | Five-Rat / Five-Tiger Escape | 由日干推时干、由年干推月干的定则 |
+| 真太阳时 | True Solar Time | 钟表时间 + 经度时差 + 均时差 |
+| 均时差 | Equation of Time (EoT) | 真太阳时与平太阳时之差，全年 −14.2 ~ +16.5 分钟 |
+| 太阳过宫 | Sun's Palace Transit | 太阳视黄经每过 30° 换一宫，对应换月将 |
+| 旺相休囚死 | Vigor / Support / Rest / Captivity / Death | 五行对月令的五种状态 |
+| 六亲 | Six Relations | 兄弟、子孙、妻财、官鬼、父母 |
+
 体例：以日干为主（我），月令为纲，四位与日干、月令的生克定吉凶趋向。
 
 ## 1. 起四柱

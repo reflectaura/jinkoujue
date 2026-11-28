@@ -26,18 +26,37 @@
 ## 各平台支持情况
 
 > 下表是「接入方式」的对照，**平台政策会变，以官方文档为准**；标 ✅ 的都需要你自己把接口部署到公网。
+>
+> 控制台按钮名称均为 **English（中文）** 形式：装了汉化插件或浏览器翻译时显示中文，位置不变；本节末尾附平台术语对照表。
 
-| 平台 | 能否接入实时计算 | 具体路径 |
+| 平台（Platform） | 能否接入实时计算 | 具体路径（控制台位置中英对照） |
 | --- | --- | --- |
-| **DeepSeek**（API） | ✅ 支持 OpenAI 兼容的 `tools` / function calling | 部署 `serve.mjs` → 在请求里带工具定义（见下）→ 模型返回 tool call → 你执行并回传结果 |
-| **DeepSeek**（网页版/App） | ❌ 不能装插件 | 用场景 ①：贴课盘文本让它解读 |
-| **豆包 / 火山方舟** | ✅ 方舟 API 支持 function calling；**扣子 Coze** 支持「插件」 | Coze 里新建 API 插件，导入 OpenAPI 描述文件，指向你的 `/api/chart` |
-| **通义千问 / 百炼** | ✅ function calling + 插件市场 | 同上，百炼控制台建「插件」 |
-| **Kimi** | ✅ API 支持 `tools` | 同 DeepSeek 路径 |
-| **ChatGPT** | ✅ GPTs 用 Actions（需 OpenAPI 3 schema）；ChatGPT 桌面版支持 MCP | 写一个 OpenAPI 3 描述文件挂到 Actions；或包一层 MCP server |
-| **Claude** | ✅ Claude Desktop / Code 支持 MCP；Projects 可放说明文档 | 写 MCP server（`stdio` 或 `http`）包住 `castChart` |
-| **微信 / QQ / 抖音机器人** | ✅ 通过 webhook 回调 | 机器人收到消息 → 你的服务调 `castChart` → 回复文本 |
-| **微信小程序** | ⚠️ 需改造 | 小程序不支持 `import` 的 `.mjs` 与 Node API，需转成 CommonJS/打包后放 `miniprogram` 目录（算法层本身无 Node 依赖，可整体拷贝，只需改 `export` 语法） |
+| **DeepSeek**（API · 开放平台） | ✅ 支持 OpenAI 兼容的 `tools` / function calling（函数调用） | 部署 `serve.mjs` → 请求里带工具定义（见 2.2）→ 模型返回 tool call（工具调用）→ 你执行并回传结果。控制台：`API keys`（API 密钥）→ 新建 Key |
+| **DeepSeek**（网页版 / App） | ❌ 不能装插件（no plugins） | 用场景 ①：贴课盘文本让它解读 |
+| **豆包 / 火山方舟**（Volcengine Ark） | ✅ 方舟 API 支持 function calling（函数调用）；**扣子 Coze** 支持「插件 Plugins」 | Coze：`Plugins`（插件）→ `Create plugin`（创建插件）→ `API plugin`（API 插件）→ `Import`（导入）OpenAPI 描述 → 填接口地址指向你的 `/api/chart` |
+| **通义千问 / 百炼**（Alibaba Bailian） | ✅ function calling（函数调用）+ 插件市场（Plugin market） | 百炼控制台 → `My applications`（我的应用）→ `Plugin`（插件）→ 新建自定义插件，填 `/api/chart` 的 OpenAPI 描述 |
+| **Kimi**（月之暗面开放平台） | ✅ API 支持 `tools`（工具调用） | 同 DeepSeek 路径 |
+| **ChatGPT** | ✅ GPTs 用 `Actions`（动作，需 OpenAPI 3 schema）；ChatGPT 桌面版支持 MCP | GPT 编辑器 → `Configure`（配置）→ `Actions`（动作）→ `Create new action`（新建动作）→ `Import from URL`（从网址导入）或粘 Schema |
+| **Claude** | ✅ Claude Desktop / Code 支持 MCP（模型上下文协议）；`Projects`（项目）可放说明文档 | 写 MCP server（`stdio` 或 `http`）包住 `castChart`，登记到 `claude_desktop_config.json` 的 `mcpServers` |
+| **微信 / QQ / 抖音机器人** | ✅ 通过 webhook（回调地址） | 机器人收到消息 → 你的服务调 `castChart` → 回复文本 |
+| **微信小程序**（WeChat Mini Program） | ⚠️ 需改造（needs porting） | 小程序不支持 `.mjs` 的 `import` 与 Node API：转成 CommonJS / 打包后放 `miniprogram` 目录（算法层只用 `Math`，可整体拷贝，仅改 `export` 语法），页面写 WXML |
+
+### 平台术语中英对照
+
+| 英文 | 中文 | 说明 |
+| --- | --- | --- |
+| function calling / tools | 函数调用 / 工具调用 | 让模型返回「我要调用某函数 + 参数」，由你的代码执行 |
+| tool call | 工具调用（返回体里的调用请求） | 模型输出的一种特殊消息，不是它自己执行 |
+| tool result | 工具结果 | 你执行完回传给模型的消息（`role: "tool"`） |
+| plugin | 插件 | 平台侧的封装，本质仍是一次 API 调用 |
+| action | 动作（GPTs） | ChatGPT 对「外部 API」的叫法 |
+| schema / OpenAPI schema | 接口描述文件 | 告诉平台你的接口有哪些参数，JSON / YAML |
+| endpoint / base URL | 接口地址 / 基础地址 | 你部署后的公网 URL，如 `https://api.example.com` |
+| API key | API 密钥 | 调用平台模型时用的凭证，**不要提交进仓库** |
+| MCP (Model Context Protocol) | 模型上下文协议 | 本地给桌面版模型挂工具的标准协议 |
+| webhook / callback URL | 回调地址 | 平台把消息推给你的服务时用的 URL |
+| sandbox / playground | 调试台 / 体验中心 | 平台上直接试工具的地方，联调先用它 |
+| rate limit | 频率限制 / 限流 | 免费额度常见限制，超了返回 429 |
 
 ---
 
