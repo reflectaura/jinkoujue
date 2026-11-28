@@ -100,6 +100,8 @@ node serve.mjs 8080
 
 参数：`at`、`difeng`（必填），`lon`、`tz`、`mode`、`general`、`daynight`、`number` 可选。缺参返回 400 与中文错误信息。
 
+**默认只监听 `127.0.0.1`**，其他设备与平台插件都连不上；确需对外才用 `node serve.mjs 8080 0.0.0.0`（会打印警告）。不想开接口也有替代路径，见 [docs/integration.md](./docs/integration.md) 的「不想开公网 API？完全可以」。
+
 ```bash
 curl "http://127.0.0.1:8080/api/chart?at=2003-12-30%2011:20&difeng=酉&format=text"
 ```
