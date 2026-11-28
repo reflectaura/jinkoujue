@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>大六壬金口诀 · 起盘</title>
+<meta name="description" content="大六壬金口诀在线起课：四柱、地分、将神、贵神、人元，真太阳时换算与六亲旺衰分析。纯前端、零依赖。" />
+<link rel="stylesheet" href="./web/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>大六壬金口诀<span class="dot">·</span>起盘</h1>
+    <p class="sub">四柱 · 地分 · 将神 · 贵神 · 人元　——　纯前端零依赖，太阳黄经实时推算</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="panel" id="form" autocomplete="off">
+    <div class="field">
+      <label for="at">起课时间</label>
+      <input type="datetime-local" id="at" name="at" step="60" required />
+      <span class="hint">按所选时区填入钟表时间</span>
+    </div>
+
+    <div class="field">
+      <label for="lon">经度（东经）</label>
+      <input type="number" id="lon" name="lon" value="116.4" step="0.1" min="-180" max="180" />
+      <span class="hint">用于真太阳时换算；留空则直接用北京时间</span>
+    </div>
+
+    <div class="field">
+      <label for="difeng">地分</label>
+      <select id="difeng" name="difeng"></select>
+      <span class="hint">心中所问落于何支；或改用报数</span>
+    </div>
+
+    <div class="field">
+      <label for="number">报数（可选）</label>
+      <input type="number" id="number" name="number" min="1" step="1" placeholder="1–12" />
+      <span class="hint">填了报数则覆盖地分：1=子 … 12=亥</span>
+    </div>
+
+    <div class="field">
+      <label>月将取法</label>
+      <div class="radios">
+        <label><input type="radio" name="mode" value="zhongqi" checked /> 太阳过宫（中气换将）</label>
+        <label><input type="radio" name="mode" value="liuhe" /> 月建六合</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>昼夜</label>
+      <div class="radios">
+        <label><input type="radio" name="dayNight" value="auto" checked /> 自动（卯至申为昼）</label>
+        <label><input type="radio" name="dayNight" value="day" /> 昼</label>
+        <label><input type="radio" name="dayNight" value="night" /> 夜</label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary">起　盘</button>
+      <button type="button" id="copy" class="ghost">复制文本</button>
+    </div>
+  </form>
+
+  <div id="error" class="error" hidden></div>
+  <section id="result" class="result" hidden></section>
+
+  <section class="notes">
+    <h2>说明</h2>
+    <ul>
+      <li>起课六步：起四柱 → 起地分 → 起将神 → 起贵神 → 起人元 → 起天干。</li>
+      <li>年柱以立春换年，月柱以节气换月，日柱以 23:00（子初）换日，时柱用五鼠遁。</li>
+      <li>将神 =（月将 + 地分 − 时支）mod 12；贵神依日干起天乙贵人，按贵人落宫分顺逆布十二贵神。</li>
+      <li>所有太阳黄经由 VSOP87D 截断级数实时计算，无需外部星历文件。</li>
+      <li>本工具为传统术数排演，结论仅供参考，不构成任何决策依据。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License</span>
+    <span>·</span>
+    <a href="./docs/algorithm.md">算法说明</a>
+    <span>·</span>
+    <a href="./README.md">README</a>
+  </div>
+</footer>
+
+<script type="module" src="./web/app.js"></script>
+</body>
+</html>
