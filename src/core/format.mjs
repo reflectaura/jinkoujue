@@ -2,6 +2,7 @@
  * 课盘文本化：纯文本便于复制到微信、抖音、论坛。
  */
 import { ZHI } from "./constants.mjs";
+import { brandLine } from "./branding.mjs";
 
 const PAD = (s, width) => {
   // 中文字符按 2 列宽计算
@@ -39,7 +40,8 @@ export function formatFourLines(chart) {
   ].join(" / ");
 }
 
-export function formatText(chart) {
+export function formatText(chart, options = {}) {
+  // options.branding === false 时不输出线上平台署名
   const p = chart.pillars;
   const a = chart.analysis;
   const lines = [];
@@ -71,6 +73,10 @@ export function formatText(chart) {
   }
   lines.push("");
   for (const pt of a.points) lines.push("· " + pt);
+  if (options.branding !== false) {
+    lines.push("");
+    lines.push(brandLine());
+  }
   lines.push("");
   lines.push(a.disclaimer);
   return lines.join("\n");

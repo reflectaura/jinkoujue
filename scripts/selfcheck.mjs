@@ -12,6 +12,7 @@ import { solveTerm } from "../src/astro/terms.mjs";
 import { sunApparent, equationOfTime } from "../src/astro/sun.mjs";
 import { jdFromMs } from "../src/astro/julian.mjs";
 import { dayPillarOfDate } from "../src/core/ganzhi.mjs";
+import { BRAND } from "../src/core/branding.mjs";
 
 const bj = (y, m, d, h, mi) => Date.UTC(y, m - 1, d, h - 8, mi);
 const results = [];
@@ -113,6 +114,14 @@ check("课盘文本输出", () => {
     if (!text.includes(key)) throw new Error("缺少「" + key + "」");
   }
   return text.split("\n").length + " 行";
+})
+
+check("线上平台署名", () => {
+  const c = castChart({ at: "2003-12-30 11:20", difeng: "酉" });
+  if (!formatText(c).includes(BRAND.display)) throw new Error("课盘文本缺少 " + BRAND.display);
+  if (!c.branding || c.branding.url !== BRAND.url) throw new Error("chart.branding 缺失");
+  if (formatText(c, { branding: false }).includes(BRAND.display)) throw new Error("branding:false 未生效");
+  return BRAND.display + "（可关闭）";
 });
 
 // ── 报告 ────────────────────────────────────────────────────

@@ -1,0 +1,9 @@
+# 让提问先走讨论区，Issues 只留可复现的 bug。
+blank_issues_enabled: true
+contact_links:
+  - name: 使用提问 / 排盘交流（Discussions）
+    url: https://github.com/YOUR_GITHUB_NAME/jinkoujue/discussions
+    about: 起课结果怎么看、流派取法差异、用法求助 —— 发到讨论区，比 issue 更容易被看到
+  - name: 线上平台
+    url: https://www.reflectaura.com
+    about: 在线排盘与更多课例

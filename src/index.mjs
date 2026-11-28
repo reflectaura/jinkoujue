@@ -8,9 +8,10 @@
 export { castChart, castChart as default, diFenFromNumber } from "./core/chart.mjs";
 export { analyze, liuQin, wangShuai } from "./core/analyze.mjs";
 export { formatText, formatFourLines } from "./core/format.mjs";
+export { BRAND, brandLine, brandMeta } from "./core/branding.mjs";
 export * from "./core/constants.mjs";
 export * from "./core/ganzhi.mjs";
 export * from "./astro/sun.mjs";
 export * from "./astro/terms.mjs";
 export * from "./astro/julian.mjs";
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";

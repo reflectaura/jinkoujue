@@ -16,6 +16,14 @@
 
 ---
 
+## 联系与交流
+
+- **线上平台**：<https://www.reflectaura.com> —— 在线排盘与更多课例
+- **讨论区**：[Discussions](https://github.com/YOUR_GITHUB_NAME/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
+- **问题追踪**：[Issues](https://github.com/YOUR_GITHUB_NAME/jinkoujue/issues)
+
+> 课盘文本末尾的「· 线上排盘 www.reflectaura.com」是本项目的出品方署名，可以关闭；换成自己的站点只需改一个文件，见 [docs/promotion.md](./docs/promotion.md)。
+
 ## 特性
 
 | | |
@@ -54,6 +62,7 @@ node serve.mjs 3000     # 指定端口
 node cli.mjs -a "2024-06-01 14:30" -l 116.4 -d 午
 node cli.mjs -a "2003-12-30 11:20" -d 酉            # 金口诀课例
 node cli.mjs -a "2024-06-01 14:30" -d 3 --json      # 报数取地分，输出 JSON
+node cli.mjs -a "2024-06-01 14:30" -d 午 -b         # -b 不输出末尾署名
 node cli.mjs -h
 ```
 
@@ -93,7 +102,7 @@ node serve.mjs 8080
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.0.0"}` |
+| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.1.0"}` |
 | `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 返回 JSON：`{ok, chart, summary}` |
 | 同上加 `&format=text` | 直接返回课盘纯文本 |
 | `POST /api/chart` | JSON body，字段同 CLI 参数 |
@@ -140,6 +149,8 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 · 日干 丁（火）生于 子 月，日干对月令为「死」。
 · 四位五行：木0 火0 土2 金2 水0。
 · 落旬空者：贵神、地分（旬空主虚、主迟，须待出空）。
+
+· 线上排盘 www.reflectaura.com
 
 本盘为传统术数排演，结论仅供参考，不构成任何决策依据。
 ```
@@ -192,6 +203,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 ├── src
 │   ├── index.mjs           # 公共入口
 │   ├── core
+│   │   ├── branding.mjs    # 线上平台署名（唯一配置点）
 │   │   ├── constants.mjs   # 干支、五行、将神、贵神、神煞等常量表
 │   │   ├── ganzhi.mjs      # 四柱、五鼠遁、五虎遁、旬空
 │   │   ├── chart.mjs       # 起课主流程
@@ -205,13 +217,19 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 ├── web
 │   ├── style.css
 │   └── app.js
-├── scripts/selfcheck.mjs   # 一键自检（10 项）
+├── scripts
+│   ├── selfcheck.mjs       # 一键自检（11 项）
+│   └── setup-repo.mjs      # 把占位用户名换成你自己的
 ├── test                    # node:test 单元测试
 ├── docs
 │   ├── algorithm.md        # 算法与出处
 │   ├── deploy.md           # 上架 GitHub 与 Pages 发布
-│   └── integration.md      # 平台接入与联调清单
-└── .github/workflows/ci.yml
+│   ├── integration.md      # 平台接入与联调清单
+│   └── promotion.md        # 讨论区开通与署名植入流程
+└── .github
+    ├── ISSUE_TEMPLATE/config.yml
+    ├── DISCUSSION_TEMPLATE   # 讨论区发帖模板（问答/建议/实例）
+    └── workflows/ci.yml
 ```
 
 ## 自检与测试
@@ -222,7 +240,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 node scripts/selfcheck.mjs
 ```
 
-覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出，共 10 项。
+覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出、线上平台署名，共 11 项。
 
 单元测试：
 
@@ -232,9 +250,10 @@ node --test test/
 node test/ganzhi.test.mjs
 node test/astro.test.mjs
 node test/chart.test.mjs
+node test/branding.test.mjs
 ```
 
-覆盖：六十甲子锚点（1900-01-01 甲戌、1949-10-01 甲子）、五鼠遁/五虎遁、旬空、立春与冬至时刻、均时差、口诀「月将加时」三例、课例四位、真太阳时、子初换日、昼夜贵人、月将两法差异、文本输出。
+覆盖：六十甲子锚点（1900-01-01 甲戌、1949-10-01 甲子）、五鼠遁/五虎遁、旬空、立春与冬至时刻、均时差、口诀「月将加时」三例、课例四位、真太阳时、子初换日、昼夜贵人、月将两法差异、文本输出、线上平台署名开关。
 
 ## 已知约定与局限
 
@@ -243,6 +262,7 @@ node test/chart.test.mjs
 - **地分**：地分由问事方位或报数决定，带主观性，程序只负责换算，不判断取用是否得当。
 - **真太阳时**：不提供经度时按钟表时间（默认北京时间）计算；经度取东经为正。
 - **流年/大运**：本项目只做「起课」，不排大运流年，也不做吉凶断语。
+- **线上平台署名**：课盘文本末尾、网页结果卡片、JSON 的 `branding` 字段会带上 `www.reflectaura.com`，用于标注出品方。关闭方式：`formatText(chart, { branding: false })` 或 `node cli.mjs … --no-brand`；换成自己的站点只改 `src/core/branding.mjs` 里的一个常量，步骤见 [docs/promotion.md](./docs/promotion.md)。
 
 ## 常见问题
 
