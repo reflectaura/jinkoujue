@@ -42,8 +42,11 @@ node serve.mjs 3000     # 指定端口
 
 也可用任一静态服务器，如 `python -m http.server 8080`、`npx serve`。
 
+`serve.mjs` 同时提供 JSON 接口（见下文「HTTP 接口」），并带 CORS 头，可供 AI 平台当工具调用。
+
 发布到 GitHub Pages：仓库 **Settings → Pages → Source: Deploy from a branch → main / (root)**。
 由于页面用相对路径引用 `./src/`、`./web/`，从仓库根发布后可正常工作。
+从零注册账号到网页上线的完整步骤（含 token 推送、Pages 排错、自定义域名）见 **[docs/deploy.md](./docs/deploy.md)**。
 
 ### 2. 命令行
 
@@ -81,6 +84,27 @@ console.log(formatText(chart));          // 中文课盘
 ```
 
 `castChart` 返回的 `chart` 包含 `time`、`pillars`、`monthGeneral`、`guiRen`、`four`、`xunKong`、`analysis` 等字段，全部可 JSON 序列化。
+
+### 4. HTTP 接口
+
+```bash
+node serve.mjs 8080
+```
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.0.0"}` |
+| `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 返回 JSON：`{ok, chart, summary}` |
+| 同上加 `&format=text` | 直接返回课盘纯文本 |
+| `POST /api/chart` | JSON body，字段同 CLI 参数 |
+
+参数：`at`、`difeng`（必填），`lon`、`tz`、`mode`、`general`、`daynight`、`number` 可选。缺参返回 400 与中文错误信息。
+
+```bash
+curl "http://127.0.0.1:8080/api/chart?at=2003-12-30%2011:20&difeng=酉&format=text"
+```
+
+把它接到 DeepSeek / 豆包（扣子）/ 通义 / Kimi / ChatGPT 的工具调用，以及各平台能力对照与联调清单，见 **[docs/integration.md](./docs/integration.md)**。
 
 ## 起课示例
 
@@ -162,7 +186,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 .
 ├── index.html              # 网页演示（GitHub Pages 入口）
 ├── cli.mjs                 # 命令行
-├── serve.mjs               # 零依赖静态服务器（本地预览网页）
+├── serve.mjs               # 零依赖静态服务器 + JSON 接口（含 CORS）
 ├── src
 │   ├── index.mjs           # 公共入口
 │   ├── core
@@ -179,12 +203,26 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 ├── web
 │   ├── style.css
 │   └── app.js
+├── scripts/selfcheck.mjs   # 一键自检（10 项）
 ├── test                    # node:test 单元测试
-├── docs/algorithm.md       # 算法与出处
+├── docs
+│   ├── algorithm.md        # 算法与出处
+│   ├── deploy.md           # 上架 GitHub 与 Pages 发布
+│   └── integration.md      # 平台接入与联调清单
 └── .github/workflows/ci.yml
 ```
 
-## 测试
+## 自检与测试
+
+部署或改动后先跑一键自检（打印 ✔/✘ 清单，全绿即可用，退出码即结果）：
+
+```bash
+node scripts/selfcheck.mjs
+```
+
+覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出，共 10 项。
+
+单元测试：
 
 ```bash
 node --test test/
@@ -203,6 +241,17 @@ node test/chart.test.mjs
 - **地分**：地分由问事方位或报数决定，带主观性，程序只负责换算，不判断取用是否得当。
 - **真太阳时**：不提供经度时按钟表时间（默认北京时间）计算；经度取东经为正。
 - **流年/大运**：本项目只做「起课」，不排大运流年，也不做吉凶断语。
+
+## 常见问题
+
+**网页打开是空白 / 控制台报 `Failed to load module script`？**
+浏览器禁止 `file://` 加载 ES 模块，必须用 `node serve.mjs`（或任意静态服务器）通过 HTTP 访问；部署到 Pages 时确认 `src/`、`web/` 目录都已上传，且路径大小写与仓库一致。
+
+**能不能直接上架到手机应用商店或微信小程序？**
+需要改造：小程序要把 `.mjs` 的 `export` 改成 CommonJS 并写 WXML 页面（算法层只用到 `Math`，可整体搬运）；想要「装到桌面」则可加 `manifest.json` + Service Worker 做成 PWA。
+
+**AI 平台能自己起课吗？**
+不能。模型不知道这套算法，必须调用你部署的 `/api/chart`（工具调用），或由你本地 `node cli.mjs` 生成课盘文本再贴给它。详见 [docs/integration.md](./docs/integration.md)。
 
 ## 免责声明
 
