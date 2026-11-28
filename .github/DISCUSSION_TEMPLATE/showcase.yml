@@ -1,0 +1,23 @@
+title: "[排盘实例] "
+labels: ["Show and tell"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        贴出课盘、你的取象思路，以及最后应验与否。请隐去真实姓名与隐私信息。
+  - type: textarea
+    id: chart
+    attributes:
+      label: 课盘
+      description: 网页「复制文本」或 `node cli.mjs ...` 的输出。
+      render: text
+  - type: textarea
+    id: reading
+    attributes:
+      label: 你的解读
+      description: 从哪一位取用、为什么，四位的生克关系怎么落到事情上。
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 后续与应验
+      description: 可以留空，事后再补。

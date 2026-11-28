@@ -21,6 +21,7 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { castChart } from "./src/core/chart.mjs";
 import { formatText } from "./src/core/format.mjs";
+import { VERSION } from "./src/index.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const port = Number(process.argv[2] ?? process.env.PORT ?? 8080);
@@ -97,7 +98,7 @@ async function serveApi(req, res, url) {
   const format = (url.searchParams.get("format") || "json").toLowerCase();
 
   if (url.pathname === "/api/health") {
-    json(res, 200, { ok: true, service: "jinkoujue", version: "1.0.0" });
+    json(res, 200, { ok: true, service: "jinkoujue", version: VERSION });
     return;
   }
 

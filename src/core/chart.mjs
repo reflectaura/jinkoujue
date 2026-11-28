@@ -12,6 +12,7 @@ import {
   pillarFromIndex, dayPillarFromJdn, wuShuDun, wuHuDun, hourZhiFromHour, xunKong, mod,
 } from "./ganzhi.mjs";
 import { analyze } from "./analyze.mjs";
+import { brandMeta } from "./branding.mjs";
 
 const DAY_MS = 86400000;
 
@@ -145,9 +146,10 @@ export function castChart(input = {}) {
   const chart = {
     meta: {
       system: "大六壬金口诀",
-      version: "1.0.0",
+      version: "1.1.0",
       generatedAt: new Date().toISOString(),
     },
+    branding: brandMeta(),
     input: {
       at: input.at ?? null,
       tzOffset,

@@ -1,0 +1,27 @@
+title: "[建议] "
+labels: ["Ideas"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜一下是否已有同类讨论；能附上出处（古籍、课例、流派）的建议更容易被采纳。
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你的建议
+      description: 想加/改什么，为什么。
+  - type: textarea
+    id: source
+    attributes:
+      label: 依据与出处
+      description: 书本、页码、课例链接；涉及时辰换算惯例的请注明流派。
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 起课算法（四柱 / 月将 / 贵神 / 将神）
+        - 分析与神煞
+        - 文本与网页展示
+        - 命令行 / 接口 / 接入
+        - 文档

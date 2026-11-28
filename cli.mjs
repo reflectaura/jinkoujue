@@ -23,6 +23,7 @@ const USAGE = [
   "  -m, --mode <模式>     月将取法：zhongqi（太阳过宫，默认）/ liuhe（月建六合）",
   "  -g, --general <地支>  手动指定月将",
   "  -n, --day-night <d/n> 昼夜：day / night（默认按时辰自动）",
+  "  -b, --no-brand        不输出课盘末尾的线上平台署名",
   "  -j, --json            输出 JSON",
   "  -h, --help            显示帮助",
   "",
@@ -41,6 +42,7 @@ function parseArgs(argv) {
     "-m": "monthGeneralMode", "--mode": "monthGeneralMode",
     "-g": "monthGeneral", "--general": "monthGeneral",
     "-n": "dayNight", "--day-night": "dayNight",
+    "-b": "noBrand", "--no-brand": "noBrand",
     "-j": "json", "--json": "json",
     "-h": "help", "--help": "help",
   };
@@ -48,7 +50,7 @@ function parseArgs(argv) {
     const arg = argv[i];
     const key = alias[arg];
     if (!key) throw new Error("未知参数：" + arg);
-    if (key === "json" || key === "help") {
+    if (key === "json" || key === "help" || key === "noBrand") {
       opts[key] = true;
       continue;
     }
@@ -89,7 +91,8 @@ function main() {
 
   try {
     const chart = castChart(input);
-    console.log(opts.json ? JSON.stringify(chart, null, 2) : formatText(chart));
+    const text = formatText(chart, { branding: !opts.noBrand });
+    console.log(opts.json ? JSON.stringify(chart, null, 2) : text);
   } catch (err) {
     console.error("起课失败：" + err.message);
     process.exitCode = 1;

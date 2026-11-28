@@ -1,6 +1,6 @@
 {
   "name": "jinkoujue",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "大六壬金口诀起盘：四柱、地分、将神、贵神、人元的零依赖实现，含真太阳时与太阳黄经推算",
   "type": "module",
   "main": "./src/index.mjs",
