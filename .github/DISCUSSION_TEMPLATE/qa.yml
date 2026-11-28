@@ -1,0 +1,34 @@
+title: "[问答] "
+labels: ["Q&A"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问前请先跑 `node scripts/selfcheck.mjs`，把输出一起贴上，方便定位是算法问题还是环境问题。
+        也请说明你遵循的流派（月将取法、贵神遁干），否则同一课会得出不同结果。
+  - type: input
+    id: at
+    attributes:
+      label: 起课时间
+      placeholder: "2024-06-01 14:30（注明时区与经度，例如 北京时间 / 东经 116.4）"
+  - type: input
+    id: difeng
+    attributes:
+      label: 地分
+      placeholder: "地支名或报数，例如 酉 / 10"
+  - type: textarea
+    id: output
+    attributes:
+      label: 课盘输出
+      description: 把 `node cli.mjs ...` 或网页「复制文本」的完整内容粘在这里。
+      render: text
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的疑问
+      description: 具体想问哪一处：四柱？贵神顺逆？将神？六亲？
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      placeholder: "Node 20.11 / Chrome 121 / 微信内置浏览器 / GitHub Pages"

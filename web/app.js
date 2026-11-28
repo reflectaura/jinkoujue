@@ -2,7 +2,7 @@
  * 网页演示：表单 → 起课 → 渲染。
  * 直接复用 src/ 下的库代码（浏览器原生 ESM，无需打包）。
  */
-import { castChart, formatText, ZHI, JIANG_SHEN, GUI_SHEN } from "../src/index.mjs";
+import { castChart, formatText, BRAND, ZHI, JIANG_SHEN, GUI_SHEN } from "../src/index.mjs";
 
 const $ = (sel) => document.querySelector(sel);
 const form = $("#form");
@@ -136,6 +136,8 @@ function render(chart) {
       '<ul class="points" style="margin-top:14px">' +
         a.points.map((pt) => "<li>" + esc(pt) + "</li>").join("") + "</ul>" +
       '<p class="disclaimer">' + esc(a.disclaimer) + "</p>" +
+      '<p class="brand-line">' + esc(BRAND.label) + " · " +
+        '<a href="' + esc(BRAND.url) + '" target="_blank" rel="noopener">' + esc(BRAND.display) + "</a></p>" +
     "</div>";
 
   result.hidden = false;
@@ -192,6 +194,12 @@ copyBtn.addEventListener("click", async () => {
     setTimeout(() => (copyBtn.textContent = "复制文本"), 1400);
   }
 });
+
+console.log(
+  "%c大六壬金口诀%c · " + BRAND.label + " " + BRAND.display,
+  "font-weight:700;color:#8c2f1f",
+  "color:#7a6f60"
+);
 
 /* 首次加载即演示一课 */
 run();
