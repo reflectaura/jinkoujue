@@ -19,8 +19,8 @@
 ## 联系与交流
 
 - **线上平台**：<https://www.reflectaura.com> —— 在线排盘与更多课例
-- **讨论区**：[Discussions](https://github.com/YOUR_GITHUB_NAME/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
-- **问题追踪**：[Issues](https://github.com/YOUR_GITHUB_NAME/jinkoujue/issues)
+- **讨论区**：[Discussions](https://github.com/3604960352/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
+- **问题追踪**：[Issues](https://github.com/3604960352/jinkoujue/issues)
 
 > 课盘文本末尾的「· 线上排盘 www.reflectaura.com」是本项目的出品方署名，可以关闭；换成自己的站点只需改一个文件，见 [docs/promotion.md](./docs/promotion.md)。
 
