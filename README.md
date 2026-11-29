@@ -247,7 +247,7 @@ node scripts/selfcheck.mjs
 单元测试：
 
 ```bash
-node --test test/
+node --test
 # 或逐个运行（不经测试运行器，任何环境都可用）
 node test/ganzhi.test.mjs
 node test/astro.test.mjs
