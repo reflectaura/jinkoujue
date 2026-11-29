@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pushHistory } from './push-api.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.github.com';
@@ -98,12 +99,19 @@ async function main() {
   else {
     const url = 'https://x-access-token:' + opt.token + '@github.com/' + owner + '/' + opt.repo + '.git';
     try {
-      execFileSync('git', ['-C', ROOT, 'push', '--quiet', url, 'HEAD:refs/heads/main'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      execFileSync('git', ['-C', ROOT, 'push', '--quiet', '--force', url, 'HEAD:refs/heads/main'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       ok('推送成功: main');
     } catch (e) {
       const raw = String((e.stderr || '') + (e.stdout || ''));
       const first = raw.split('\n').filter((l) => l.trim()).slice(-2).join(' | ');
-      die('推送失败: ' + first, '常见原因：token 无 repo 权限 / 网络不通 / 仓库名不一致');
+      dim('git 直连失败: ' + first);
+      dim('改用 GitHub API 推送（只访问 api.github.com）');
+      try {
+        const info = await pushHistory({ token: opt.token, owner, repo: opt.repo, onProgress: (m) => console.log('  ' + m) });
+        ok('API 推送成功: ' + info.sha.slice(0, 7) + '（' + info.commits + ' 个提交）');
+      } catch (e2) {
+        die('推送彻底失败: ' + (e2 && e2.message ? e2.message : String(e2)), '把这段报错发我');
+      }
     }
   }
 

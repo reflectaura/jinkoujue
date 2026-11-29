@@ -24,7 +24,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "start": "node cli.mjs",
     "demo": "node cli.mjs -a \"2003-12-30 11:20\" -d 酉",
     "serve": "node serve.mjs",
