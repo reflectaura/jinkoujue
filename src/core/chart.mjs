@@ -146,7 +146,7 @@ export function castChart(input = {}) {
   const chart = {
     meta: {
       system: "大六壬金口诀",
-      version: "1.2.0",
+      version: "1.3.0",
       generatedAt: new Date().toISOString(),
     },
     branding: brandMeta(),

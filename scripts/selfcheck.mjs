@@ -13,6 +13,7 @@ import { sunApparent, equationOfTime } from "../src/astro/sun.mjs";
 import { jdFromMs } from "../src/astro/julian.mjs";
 import { dayPillarOfDate } from "../src/core/ganzhi.mjs";
 import { BRAND } from "../src/core/branding.mjs";
+import { shareCardOps, SHARE_WIDTH, SHARE_HEIGHT } from "../web/share.js";
 
 const bj = (y, m, d, h, mi) => Date.UTC(y, m - 1, d, h - 8, mi);
 const results = [];
@@ -124,6 +125,22 @@ check("线上平台署名", () => {
   return BRAND.display + "（可关闭）";
 });
 
+check("分享图版式", () => {
+  const c = castChart({ at: "2003-12-30 11:20", difeng: "酉" });
+  const ops = shareCardOps(c);
+  const texts = ops.filter((op) => op.type === "text").map((op) => op.text);
+  for (const key of ["大六壬金口诀", "年", "月", "日", "时", "人元", "贵神", "将神", "地分"]) {
+    if (!texts.includes(key)) throw new Error("缺少「" + key + "」");
+  }
+  if (!texts.some((v) => v.includes(BRAND.display))) throw new Error("缺少署名");
+  for (const op of ops) {
+    const pts = op.type === "rect" ? [op.x, op.y, op.x + op.w, op.y + op.h] : op.type === "line" ? [op.x1, op.y1, op.x2, op.y2] : [op.x, op.y];
+    for (let i = 0; i < pts.length; i += 2) {
+      if (pts[i] < 0 || pts[i] > SHARE_WIDTH || pts[i + 1] < 0 || pts[i + 1] > SHARE_HEIGHT) throw new Error("绘制指令越界");
+    }
+  }
+  return ops.length + " 条指令 / " + SHARE_WIDTH + "×" + SHARE_HEIGHT;
+});
 // ── 报告 ────────────────────────────────────────────────────
 const pad = (s, n) => {
   let w = 0;

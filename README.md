@@ -1,28 +1,50 @@
+<div align="center">
+
 # 大六壬金口诀 · 起盘
 
+### 起课算法应该能被验证、被复算、被任何人拿走用
+
+[![CI](https://github.com/3604960352/jinkoujue/actions/workflows/ci.yml/badge.svg)](https://github.com/3604960352/jinkoujue/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![零依赖](https://img.shields.io/badge/dependencies-0-success.svg)](./package.json)
 
-一个**零依赖**的大六壬金口诀起课实现：输入时间（与经度）和地分，输出四柱、地分、将神、贵神、人元构成的四课，并给出六亲、旺衰、支间关系、神煞与要点。
+**简体中文** · [繁體中文](./README.zh-Hant.md)
 
-太阳视黄经由 **VSOP87D 截断级数**实时计算，节气、月建、月将、真太阳时都不依赖任何查表或外部星历文件，可离线运行、可逐年复算。
+[网页起课](https://3604960352.github.io/jinkoujue/) · [下载离线包](https://github.com/3604960352/jinkoujue/releases/latest) · [讨论区](https://github.com/3604960352/jinkoujue/discussions) · [线上平台](https://www.reflectaura.com/?from=gh-readme)
 
-- 网页演示：仓库根目录 [index.html](./index.html)（可直接用 GitHub Pages 发布）
-- 命令行：`node cli.mjs -a "2024-06-01 14:30" -l 116.4 -d 午`
-- 库调用：`import { castChart } from "./src/index.mjs"`
+</div>
 
-> 本项目为传统术数排演工具，输出仅供研习参考，不构成任何决策依据。
+输入时间、经度与地分，输出**四柱、地分、将神、贵神、人元**构成的四课，并给出六亲、旺衰、支间关系、神煞与要点。
 
----
+太阳视黄经由 **VSOP87D 截断级数**实时计算：节气、月建、月将、真太阳时都不查表、不联网、不依赖任何星历文件，**零依赖**，可离线运行、可逐年复算。
 
-## 联系与交流
+## 三种打开方式
 
-- **线上平台**：<https://www.reflectaura.com> —— 在线排盘与更多课例
-- **讨论区**：[Discussions](https://github.com/3604960352/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
-- **问题追踪**：[Issues](https://github.com/3604960352/jinkoujue/issues)
+| 方式 | 适合 | 怎么做 |
+|---|---|---|
+| **网页** | 大多数人 | 打开 [在线起课](https://3604960352.github.io/jinkoujue/)，填时间与地分 |
+| **一句话** | 不想碰命令行 | 把下面的指令发给任何能操作电脑的 AI（扣子、Claude、本机终端里的助手） |
+| **下载 / 命令行** | 要离线、要批量 | 解压 zip 后 `node serve.mjs`，或 `node cli.mjs -a "2024-06-01 14:30" -d 午` |
 
-> 课盘文本末尾的「· 线上排盘 www.reflectaura.com」是本项目的出品方署名，可以关闭；换成自己的站点只需改一个文件，见 [docs/promotion.md](./docs/promotion.md)。
+```text
+帮我从 GitHub 安装 3604960352/jinkoujue，在本地启动，并把页面打开（http://127.0.0.1:8080）
+```
+
+> 收到这句的 AI 会自行 clone 仓库、检查 Node 版本、启动本地服务，不需要使用者懂 git。手动安装步骤见下面「快速开始」。
+
+## 为什么不是又一个排盘网页
+
+|  | 本项目 | 常见在线排盘 |
+|---|---|---|
+| 运行方式 | 纯前端 ESM，可离线 | 依赖服务器、常需登录 |
+| 第三方依赖 | **0** | 通常几十个包 |
+| 节气与月将 | VSOP87D 视黄经实时推算，误差 ±6 秒 | 查表，节气交界易错 |
+| 真太阳时 | 经度时差 + 均时差 | 多数不提供 |
+| 可复算 | 同输入永远同输出，课例由测试锁定 | 算法不公开 |
+| 可编程 | 库 / CLI / HTTP / JSON 四种入口 | 只能点按钮 |
+| 分享 | 一键生成 1080×1440 课盘图 | 截图 |
+| 许可 | MIT | 闭源 |
 
 ## 特性
 
@@ -35,7 +57,18 @@
 | **贵神** | 日干起天乙贵人（昼贵/夜贵），按贵人落宫定顺逆布十二贵神 |
 | **分析** | 六亲、旺衰、六合六冲六害相破相刑、三合三会、旬空、神煞 |
 | **输出** | 结构化 JSON + 中文课盘文本（可直接复制到微信/抖音） |
+| **分享图** | 一键生成 1080×1440 竖版课盘图（canvas 绘制，无依赖） |
 | **运行环境** | 浏览器原生 ESM + Node.js ≥ 18，无构建、无依赖 |
+
+## 联系与交流
+
+- **线上平台**：<https://www.reflectaura.com/?from=gh-readme> —— 在线排盘与更多课例
+- **讨论区**：[Discussions](https://github.com/3604960352/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
+- **问题追踪**：[Issues](https://github.com/3604960352/jinkoujue/issues)
+
+> 课盘文本末尾的「· 线上排盘 www.reflectaura.com」是本项目的出品方署名，可以关闭；换成自己的站点只需改一个文件，见 [docs/promotion.md](./docs/promotion.md)。
+>
+> README 与网页里的外链都带 `?from=` 参数（`gh-readme` / `gh-about` / `pages` / `zip`），用来区分来源；自己投放时沿用同一套约定即可。
 
 ## 快速开始
 
@@ -103,7 +136,7 @@ node serve.mjs 8080
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.2.0"}` |
+| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.3.0"}` |
 | `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 返回 JSON：`{ok, chart, summary}` |
 | 同上加 `&format=text` | 直接返回课盘纯文本 |
 | `POST /api/chart` | JSON body，字段同 CLI 参数 |
@@ -120,12 +153,18 @@ curl "http://127.0.0.1:8080/api/chart?at=2003-12-30%2011:20&difeng=酉&format=te
 
 ### 5. 下载与接入 AI 平台
 
-- **下载离线包**：<https://github.com/3604960352/jinkoujue/releases/latest>（`jinkoujue-v1.2.0.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
+- **下载离线包**：<https://github.com/3604960352/jinkoujue/releases/latest>（`jinkoujue-v1.3.0.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
 - **部署公网接口**：仓库自带 `api/` 目录，Vercel 导入即可，得到 `/api/chart` 与 `/api/health`
 - **装进豆包（扣子 Coze）**：把 `docs/openapi.yaml` 导入 Coze 插件 → 建 Bot → 发布到豆包
 - **接进 DeepSeek**：开放平台 API 工具调用可以；网页版 / App 不支持装插件
 - **能力对照与逐步操作**：[docs/ai-platforms.md](./docs/ai-platforms.md)
 
+## 分享图
+
+网页点「保存分享图」，直接得到 1080×1440 的竖版 PNG：标题、四柱、四位、月将贵人旬空、三条要点、署名与免责声明，发朋友圈 / 抖音 / 小红书不用再截图拼图。
+
+- 版式是纯函数：`web/share.js` 的 `shareCardOps(chart)` 只产出「画什么」的指令数组，可在 Node 里断言（见 `test/share.test.mjs`），不依赖浏览器
+- 改配色、字号、加二维码只改 `web/share.js` 一处；`renderShareCard(ctx, ops)` 负责把指令画到 canvas，`downloadShareCard(chart)` 负责导出 PNG
 ## 起课示例
 
 ```bash
@@ -209,6 +248,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 ├── index.html              # 网页演示（GitHub Pages 入口）
 ├── cli.mjs                 # 命令行
 ├── serve.mjs               # 零依赖静态服务器 + JSON 接口（含 CORS）
+├── README.zh-Hant.md       # 繁體中文说明
 ├── src
 │   ├── index.mjs           # 公共入口
 │   ├── core
@@ -225,11 +265,12 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 │       └── vsop87d-earth.mjs # VSOP87D 截断系数
 ├── web
 │   ├── style.css
-│   └── app.js
+│   ├── app.js              # 表单 → 起课 → 渲染
+│   └── share.js            # 分享图版式（纯函数）+ canvas 绘制
 ├── scripts
-│   ├── selfcheck.mjs       # 一键自检（11 项）
+│   ├── selfcheck.mjs       # 一键自检（12 项）
 │   └── setup-repo.mjs      # 把占位用户名换成你自己的
-├── test                    # node:test 单元测试
+├── test                    # node:test 单元测试（含分享图版式断言）
 ├── docs
 │   ├── algorithm.md        # 算法与出处
 │   ├── step-by-step.md     # 小白的 9 步上架手册（中英对照）
@@ -250,7 +291,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 node scripts/selfcheck.mjs
 ```
 
-覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出、线上平台署名，共 11 项。
+覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出、线上平台署名、分享图排版，共 12 项。
 
 单元测试：
 
@@ -261,9 +302,10 @@ node test/ganzhi.test.mjs
 node test/astro.test.mjs
 node test/chart.test.mjs
 node test/branding.test.mjs
+node test/share.test.mjs
 ```
 
-覆盖：六十甲子锚点（1900-01-01 甲戌、1949-10-01 甲子）、五鼠遁/五虎遁、旬空、立春与冬至时刻、均时差、口诀「月将加时」三例、课例四位、真太阳时、子初换日、昼夜贵人、月将两法差异、文本输出、线上平台署名开关。
+覆盖：六十甲子锚点（1900-01-01 甲戌、1949-10-01 甲子）、五鼠遁/五虎遁、旬空、立春与冬至时刻、均时差、口诀「月将加时」三例、课例四位、真太阳时、子初换日、昼夜贵人、月将两法差异、文本输出、线上平台署名开关、分享图版式。
 
 ## 已知约定与局限
 

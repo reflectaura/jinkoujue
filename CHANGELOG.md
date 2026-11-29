@@ -2,6 +2,22 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.0] - 2026-11-29
+
+### 新增
+
+- 分享图：`web/share.js` 把课盘渲染成 1080×1440 竖版 PNG（标题、四柱、四位、月将贵人旬空、三条要点、署名与免责声明），网页操作区一键下载。版式为纯函数 `shareCardOps(chart)`，可在 Node 里断言。
+- `test/share.test.mjs`：五项断言（四柱四位齐全、署名与免责压轴、全部坐标在画布内、要点折行不超宽、`wrapByWidth` 折行）。
+- `README.zh-Hant.md`：繁体中文说明，与简体同构。
+- README 首屏重排：标语「起课算法应该能被验证、被复算、被任何人拿走用」、四枚徽章、简繁切换、网页/下载/讨论区/线上平台四个入口、「三种打开方式」与「为什么不是又一个排盘网页」对照表。
+- 一句话安装：网页 hero 提供可复制指令，交给扣子「搭子」、Claude 或本机终端助手即可自动 clone 并启动。
+- 链接埋点：网页、README、页脚的线上平台链接带 `?from=gh-readme` / `?from=gh-about` / `?from=pages` / `?from=zip`，便于区分来源。
+
+### 变更
+
+- 版本号 1.2.0 → 1.3.0（`package.json`、`meta.version`、`VERSION`、`docs/openapi.yaml`）。
+- 自检 11 项 → 12 项（新增「分享图版式」）。
+- 网页四位卡片副标题由重复的「人元 / 地分」改为「日干遁得 / 问事落位」。
 ## [1.2.0] - 2026-11-29
 
 ### 新增
@@ -17,6 +33,7 @@
 - 版本号 1.1.0 → 1.2.0（`package.json`、`meta.version`、`VERSION`、`/api/health`）。
 - `serve.mjs` 改为复用 `src/api/handler.mjs`，行为不变（保留 400 / 405 / CORS 与 64KB 请求体上限）。
 - `package.json` 的 `files` 增加 `api`。
+
 ## [1.1.0] - 2026-11-28
 
 ### 新增
@@ -55,6 +72,7 @@
 - `docs/deploy.md`：从注册账号到 Pages 上线的完整步骤（三种上传方式、token 推送、排错表、自定义域名）。
 - `docs/integration.md`：平台能力对照（DeepSeek / 豆包·扣子 / 通义 / Kimi / ChatGPT / Claude / 小程序）、工具定义 JSON、五层联调清单。
 
+[1.3.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.3.0
 [1.2.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.2.0
 [1.1.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.1.0
 [1.0.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.0.0

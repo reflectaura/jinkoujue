@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.github.com';
 const REPO_NAME = 'jinkoujue';
 const DESC = '大六壬金口诀起盘：四柱、地分、将神、贵神、人元的零依赖实现';
-const HOMEPAGE = 'https://www.reflectaura.com';
+const HOMEPAGE = 'https://www.reflectaura.com/?from=gh-about';
 const TOPICS = ['jinkoujue', 'daliuren', 'liuren', 'divination', 'chinese-astrology', 'bazi'];
 
 const opt = { token: process.env.GITHUB_TOKEN || '', owner: '', repo: REPO_NAME, dry: false };
