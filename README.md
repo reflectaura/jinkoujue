@@ -54,7 +54,8 @@ node serve.mjs 3000     # 指定端口
 
 发布到 GitHub Pages：仓库 **Settings → Pages → Source: Deploy from a branch → main / (root)**。
 由于页面用相对路径引用 `./src/`、`./web/`，从仓库根发布后可正常工作。
-从零注册账号到网页上线的完整步骤（含 token 推送、Pages 排错、自定义域名，界面名称**中英对照**）见 **[docs/deploy.md](./docs/deploy.md)**。
+完全没接触过 GitHub？照 **[docs/step-by-step.md](./docs/step-by-step.md)** 做：9 个步骤、每个按钮中英对照、每步都写「你应该看到什么」和出错怎么办。
+从注册账号到自定义域名的完整细节见 [docs/deploy.md](./docs/deploy.md)。
 
 ### 2. 命令行
 
@@ -223,6 +224,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 ├── test                    # node:test 单元测试
 ├── docs
 │   ├── algorithm.md        # 算法与出处
+│   ├── step-by-step.md     # 小白的 9 步上架手册（中英对照）
 │   ├── deploy.md           # 上架 GitHub 与 Pages 发布
 │   ├── integration.md      # 平台接入与联调清单
 │   └── promotion.md        # 讨论区开通与署名植入流程
