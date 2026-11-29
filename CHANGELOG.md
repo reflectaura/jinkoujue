@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.1] - 2026-11-29
+
+### 变更
+
+- 作者与仓库地址改为 **reflectaura**：`github.com/reflectaura/jinkoujue`，Pages 变为 `reflectaura.github.io/jinkoujue`；旧的 `3604960352` 地址由 GitHub 自动 301 跳转。
+- 提交作者统一为 `ReflectAura <362329406+reflectaura@users.noreply.github.com>`（保留原始提交时间）。
+- 文档、网页、脚本里的 49 处旧用户名全部替换；新增 `scripts/rename-owner.mjs`，以后换名字一条命令搞定（`--check` 只统计）。
+- 版本号 1.3.0 → 1.3.1。
 ## [1.3.0] - 2026-11-29
 
 ### 新增
@@ -42,7 +50,7 @@
 - 关闭开关：`formatText(chart, { branding: false })` 与命令行 `-b` / `--no-brand`。
 - `.github/DISCUSSION_TEMPLATE/`：问答（qa）、建议（ideas）、排盘实例（showcase）三个讨论区发帖模板。
 - `.github/ISSUE_TEMPLATE/config.yml`：新建 Issue 时引导到 Discussions 与线上平台。
-- `scripts/setup-repo.mjs`：把文档与 .github 里的 `3604960352` 一次性换成你的用户名，`--check` 只检查不修改。
+- `scripts/setup-repo.mjs`：把文档与 .github 里的 `reflectaura` 一次性换成你的用户名，`--check` 只检查不修改。
 - `docs/promotion.md`：讨论区开通三种方法、类别配置、署名五个位置、换网址改动点、验收清单、运营节奏与合规边界。
 - `test/branding.test.mjs`：署名可见、可关闭、JSON 字段三项测试。
 - README 增加「联系与交流」小节与 `-b` 用法示例。
@@ -72,7 +80,8 @@
 - `docs/deploy.md`：从注册账号到 Pages 上线的完整步骤（三种上传方式、token 推送、排错表、自定义域名）。
 - `docs/integration.md`：平台能力对照（DeepSeek / 豆包·扣子 / 通义 / Kimi / ChatGPT / Claude / 小程序）、工具定义 JSON、五层联调清单。
 
-[1.3.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.3.0
-[1.2.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.2.0
-[1.1.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.1.0
-[1.0.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.0.0
+[1.3.1]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.3.1
+[1.3.0]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.3.0
+[1.2.0]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.2.0
+[1.1.0]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.1.0
+[1.0.0]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.0.0

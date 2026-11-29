@@ -2,7 +2,7 @@
 
 > 写给**完全没接触过 GitHub** 的人。每一步都说明：在哪里点、点什么、**你应该看到什么**、错了怎么办。
 > 全程约 30–40 分钟，可以分几次做，**每做完一步都可以停下来**，不会前功尽弃。
-> 你的账号：`3604960352` ｜ 仓库地址：`https://github.com/3604960352/jinkoujue`
+> 你的账号：`reflectaura` ｜ 仓库地址：`https://github.com/reflectaura/jinkoujue`
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|
 | 一个 GitHub 账号 | 能登录 https://github.com 就行 |
 | 电脑上装了 Git | 开始菜单搜索 `Git Bash`，能打开就说明装了 |
-| 你的 GitHub 登录名 | 本次用的是 `3604960352`（右上角头像 → Settings 里能看到） |
+| 你的 GitHub 登录名 | 本次用的是 `reflectaura`（右上角头像 → Settings 里能看到） |
 | 约 30 分钟 | 中途可以关掉浏览器，进度不会丢 |
 
 **一个通用小技巧**：在 Git Bash 窗口里，**复制**用鼠标选中后按 `Ctrl+Insert` 或右键 → Copy；**粘贴**用`鼠标右键 → Paste`（`Ctrl+V` 经常不管用）。
@@ -96,7 +96,7 @@ nothing to commit, working tree clean
 
 **你应该看到（What you should see）**
 
-页面跳到一个新页面，标题是 `3604960352/jinkoujue`，中间有一段 `Quick setup`，下面有一行命令 `git remote add origin https://github.com/3604960352/jinkoujue.git`。
+页面跳到一个新页面，标题是 `reflectaura/jinkoujue`，中间有一段 `Quick setup`，下面有一行命令 `git remote add origin https://github.com/reflectaura/jinkoujue.git`。
 
 **English**: Go to github.com/new, name it `jinkoujue`, choose Public, leave README/.gitignore/license unchecked, then click “Create repository”.
 
@@ -130,7 +130,7 @@ git push -u origin main
 
 **情况 B：终端里让你输入 Username / Password**
 
-1. `Username`：输入 `3604960352`，回车。
+1. `Username`：输入 `reflectaura`，回车。
 2. `Password`：**不能填登录密码**，要填一串 token（见下面「怎么生成 token」）。粘贴后屏幕**不显示任何字符**，这是正常的，直接回车。
 
 ### 怎么生成 token（只有在情况 B 才需要）
@@ -152,7 +152,7 @@ git push -u origin main
 ```text
 Enumerating objects: 60, done.
 Writing objects: 100% (60/60), 120.5 KiB | 1.2 MiB/s, done.
-To https://github.com/3604960352/jinkoujue.git
+To https://github.com/reflectaura/jinkoujue.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
@@ -165,7 +165,7 @@ branch 'main' set up to track 'origin/main'.
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| `remote: Repository not found` | 仓库名或用户名写错、仓库没建 | 执行 `git remote -v` 看地址，错了用 `git remote set-url origin https://github.com/3604960352/jinkoujue.git` |
+| `remote: Repository not found` | 仓库名或用户名写错、仓库没建 | 执行 `git remote -v` 看地址，错了用 `git remote set-url origin https://github.com/reflectaura/jinkoujue.git` |
 | `Authentication failed` | token 错了或过期 | 重新生成 token，或者按情况 A 用浏览器登录 |
 | `Support for password authentication was removed` | 你填了登录密码 | 改成 token（见上表） |
 | `src refspec main does not match any` | 本地没有 main 分支 | 先 `git branch -M main` 再推 |
@@ -258,10 +258,10 @@ branch 'main' set up to track 'origin/main'.
 
 - 顶部出现绿色提示 `GitHub Pages source saved / 已保存`。
 - 等 1–2 分钟，刷新这个页面，顶部会出现蓝色的一行：
-  `Your site is live at https://3604960352.github.io/jinkoujue/`
+  `Your site is live at https://reflectaura.github.io/jinkoujue/`
 - 点右边的 **Visit site / 访问站点**，会打开你的课盘网页。
 
-**English**: Settings → Pages → Source “Deploy from a branch” → branch `main`, folder `/ (root)` → Save. After a minute you get `https://3604960352.github.io/jinkoujue/`.
+**English**: Settings → Pages → Source “Deploy from a branch” → branch `main`, folder `/ (root)` → Save. After a minute you get `https://reflectaura.github.io/jinkoujue/`.
 
 **网页打开后自查三件事**
 
@@ -284,7 +284,7 @@ branch 'main' set up to track 'origin/main'.
 
 **做什么（What to do）**
 
-1. 回仓库首页（点左上角 `3604960352 / jinkoujue`）。
+1. 回仓库首页（点左上角 `reflectaura / jinkoujue`）。
 2. 右侧有一块 **About**，点它右上角的**小齿轮 ⚙️**。
 3. 按下面填写：
 
@@ -339,7 +339,7 @@ branch 'main' set up to track 'origin/main'.
 - [ ] Discussions 标签能打开，能发新帖，下拉里有 `Q&A` / `Ideas` / `Show and tell` 三个模板
 - [ ] 置顶帖在 Q&A 顶部，带 📌 标记
 - [ ] 点 **New issue** 时，能看到「使用提问 / 排盘交流」的引导入口
-- [ ] `https://3604960352.github.io/jinkoujue/` 能打开，课盘正常显示
+- [ ] `https://reflectaura.github.io/jinkoujue/` 能打开，课盘正常显示
 - [ ] 网页上点「复制文本」，最后几行是：`· 线上排盘 www.reflectaura.com` + 免责声明
 - [ ] **手机关掉 WiFi、改用 4G**，打开 `https://www.reflectaura.com`，能正常显示、地址栏有锁 🔒
 - [ ] Releases 页面有 `v1.1.0`
@@ -409,7 +409,7 @@ git push
 
 ---
 
-## 附录 C：如果你的登录名不是 3604960352
+## 附录 C：如果你的登录名不是 reflectaura
 
 告诉我正确的名字，我一条命令把 11 处链接改掉。你自己改也可以，在 Git Bash 里跑：
 

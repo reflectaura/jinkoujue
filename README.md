@@ -4,14 +4,14 @@
 
 ### 起课算法应该能被验证、被复算、被任何人拿走用
 
-[![CI](https://github.com/3604960352/jinkoujue/actions/workflows/ci.yml/badge.svg)](https://github.com/3604960352/jinkoujue/actions/workflows/ci.yml)
+[![CI](https://github.com/reflectaura/jinkoujue/actions/workflows/ci.yml/badge.svg)](https://github.com/reflectaura/jinkoujue/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![零依赖](https://img.shields.io/badge/dependencies-0-success.svg)](./package.json)
 
 **简体中文** · [繁體中文](./README.zh-Hant.md)
 
-[网页起课](https://3604960352.github.io/jinkoujue/) · [下载离线包](https://github.com/3604960352/jinkoujue/releases/latest) · [讨论区](https://github.com/3604960352/jinkoujue/discussions) · [线上平台](https://www.reflectaura.com/?from=gh-readme)
+[网页起课](https://reflectaura.github.io/jinkoujue/) · [下载离线包](https://github.com/reflectaura/jinkoujue/releases/latest) · [讨论区](https://github.com/reflectaura/jinkoujue/discussions) · [线上平台](https://www.reflectaura.com/?from=gh-readme)
 
 </div>
 
@@ -23,12 +23,12 @@
 
 | 方式 | 适合 | 怎么做 |
 |---|---|---|
-| **网页** | 大多数人 | 打开 [在线起课](https://3604960352.github.io/jinkoujue/)，填时间与地分 |
+| **网页** | 大多数人 | 打开 [在线起课](https://reflectaura.github.io/jinkoujue/)，填时间与地分 |
 | **一句话** | 不想碰命令行 | 把下面的指令发给任何能操作电脑的 AI（扣子、Claude、本机终端里的助手） |
 | **下载 / 命令行** | 要离线、要批量 | 解压 zip 后 `node serve.mjs`，或 `node cli.mjs -a "2024-06-01 14:30" -d 午` |
 
 ```text
-帮我从 GitHub 安装 3604960352/jinkoujue，在本地启动，并把页面打开（http://127.0.0.1:8080）
+帮我从 GitHub 安装 reflectaura/jinkoujue，在本地启动，并把页面打开（http://127.0.0.1:8080）
 ```
 
 > 收到这句的 AI 会自行 clone 仓库、检查 Node 版本、启动本地服务，不需要使用者懂 git。手动安装步骤见下面「快速开始」。
@@ -63,8 +63,8 @@
 ## 联系与交流
 
 - **线上平台**：<https://www.reflectaura.com/?from=gh-readme> —— 在线排盘与更多课例
-- **讨论区**：[Discussions](https://github.com/3604960352/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
-- **问题追踪**：[Issues](https://github.com/3604960352/jinkoujue/issues)
+- **讨论区**：[Discussions](https://github.com/reflectaura/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
+- **问题追踪**：[Issues](https://github.com/reflectaura/jinkoujue/issues)
 
 > 课盘文本末尾的「· 线上排盘 www.reflectaura.com」是本项目的出品方署名，可以关闭；换成自己的站点只需改一个文件，见 [docs/promotion.md](./docs/promotion.md)。
 >
@@ -136,7 +136,7 @@ node serve.mjs 8080
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.3.0"}` |
+| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.3.1"}` |
 | `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 返回 JSON：`{ok, chart, summary}` |
 | 同上加 `&format=text` | 直接返回课盘纯文本 |
 | `POST /api/chart` | JSON body，字段同 CLI 参数 |
@@ -153,7 +153,7 @@ curl "http://127.0.0.1:8080/api/chart?at=2003-12-30%2011:20&difeng=酉&format=te
 
 ### 5. 下载与接入 AI 平台
 
-- **下载离线包**：<https://github.com/3604960352/jinkoujue/releases/latest>（`jinkoujue-v1.3.0.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
+- **下载离线包**：<https://github.com/reflectaura/jinkoujue/releases/latest>（`jinkoujue-v1.3.1.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
 - **部署公网接口**：仓库自带 `api/` 目录，Vercel 导入即可，得到 `/api/chart` 与 `/api/health`
 - **装进豆包（扣子 Coze）**：把 `docs/openapi.yaml` 导入 Coze 插件 → 建 Bot → 发布到豆包
 - **接进 DeepSeek**：开放平台 API 工具调用可以；网页版 / App 不支持装插件

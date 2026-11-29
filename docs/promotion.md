@@ -29,7 +29,7 @@
 
 ### 1.1 填 GitHub 用户名
 
-仓库里的 `3604960352` 是占位符，还没填就推送，README 里的讨论区链接会 404。
+仓库里的 `reflectaura` 是占位符，还没填就推送，README 里的讨论区链接会 404。
 
 ```bash
 node scripts/setup-repo.mjs 你的用户名
@@ -145,16 +145,16 @@ curl -X PATCH \
 ## 联系与交流
 
 - **线上平台**：<https://www.reflectaura.com> —— 在线排盘与更多课例
-- **讨论区**：[Discussions](https://github.com/3604960352/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
-- **问题追踪**：[Issues](https://github.com/3604960352/jinkoujue/issues)
+- **讨论区**：[Discussions](https://github.com/reflectaura/jinkoujue/discussions) —— 提问、排盘实例、报错、功能建议，优先在这里发
+- **问题追踪**：[Issues](https://github.com/reflectaura/jinkoujue/issues)
 ```
 
 你只需要改的：
 
 | 位置 | 现值 | 改成 |
 |---|---|---|
-| 讨论区链接 | `https://github.com/3604960352/jinkoujue/discussions` | 你的仓库地址 |
-| Issues 链接 | `https://github.com/3604960352/jinkoujue/issues` | 你的仓库地址 |
+| 讨论区链接 | `https://github.com/reflectaura/jinkoujue/discussions` | 你的仓库地址 |
+| Issues 链接 | `https://github.com/reflectaura/jinkoujue/issues` | 你的仓库地址 |
 | 线上平台 | `https://www.reflectaura.com` | 换站点时同步改（另一处在 `src/core/branding.mjs`） |
 
 想加邮箱或公众号：「联系与交流」小节再加一行，例如 `- **邮箱**：you@example.com`。

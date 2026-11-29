@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/publish-api.mjs — 用 GitHub API + git push 一键发布 jinkoujue
-// 用法: node scripts/publish-api.mjs --token ghp_xxx [--owner 3604960352] [--repo jinkoujue] [--dry-run]
+// 用法: node scripts/publish-api.mjs --token ghp_xxx [--owner reflectaura] [--repo jinkoujue] [--dry-run]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
