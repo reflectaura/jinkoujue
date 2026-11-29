@@ -18,6 +18,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: 运行测试
-        run: node --test test/
+        run: node --test
       - name: 冒烟：命令行起课
         run: node cli.mjs -a "2003-12-30 11:20" -d 酉
