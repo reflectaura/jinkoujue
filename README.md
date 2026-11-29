@@ -103,7 +103,7 @@ node serve.mjs 8080
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.1.0"}` |
+| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.2.0"}` |
 | `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 返回 JSON：`{ok, chart, summary}` |
 | 同上加 `&format=text` | 直接返回课盘纯文本 |
 | `POST /api/chart` | JSON body，字段同 CLI 参数 |
@@ -117,6 +117,14 @@ curl "http://127.0.0.1:8080/api/chart?at=2003-12-30%2011:20&difeng=酉&format=te
 ```
 
 把它接到 DeepSeek / 豆包（扣子）/ 通义 / Kimi / ChatGPT 的工具调用，以及各平台能力对照与联调清单，见 **[docs/integration.md](./docs/integration.md)**。
+
+### 5. 下载与接入 AI 平台
+
+- **下载离线包**：<https://github.com/3604960352/jinkoujue/releases/latest>（`jinkoujue-v1.2.0.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
+- **部署公网接口**：仓库自带 `api/` 目录，Vercel 导入即可，得到 `/api/chart` 与 `/api/health`
+- **装进豆包（扣子 Coze）**：把 `docs/openapi.yaml` 导入 Coze 插件 → 建 Bot → 发布到豆包
+- **接进 DeepSeek**：开放平台 API 工具调用可以；网页版 / App 不支持装插件
+- **能力对照与逐步操作**：[docs/ai-platforms.md](./docs/ai-platforms.md)
 
 ## 起课示例
 
