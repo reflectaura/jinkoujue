@@ -28,7 +28,8 @@
     "start": "node cli.mjs",
     "demo": "node cli.mjs -a \"2003-12-30 11:20\" -d 酉",
     "serve": "node serve.mjs",
-    "selfcheck": "node scripts/selfcheck.mjs"
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "publish:gh": "node scripts/publish-api.mjs"
   },
   "engines": {
     "node": ">=18"
