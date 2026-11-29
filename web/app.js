@@ -3,6 +3,7 @@
  * 直接复用 src/ 下的库代码（浏览器原生 ESM，无需打包）。
  */
 import { castChart, formatText, BRAND, ZHI, JIANG_SHEN, GUI_SHEN } from "../src/index.mjs";
+import { downloadShareCard } from "./share.js";
 
 const $ = (sel) => document.querySelector(sel);
 const form = $("#form");
@@ -10,6 +11,7 @@ const result = $("#result");
 const errorBox = $("#error");
 const copyBtn = $("#copy");
 let latestText = "";
+let latestChart = null;
 
 const WX_CLASS = { 木: "mu", 火: "huo", 土: "tu", 金: "jin", 水: "shui" };
 
@@ -83,10 +85,10 @@ function render(chart) {
   const posByRole = Object.fromEntries(a.positions.map((x) => [x.role, x]));
 
   const fourHtml = [
-    posCard(posByRole["人元"], f.renYuan.gan, "人元"),
+    posCard(posByRole["人元"], f.renYuan.gan, "日干遁得"),
     posCard(posByRole["贵神"], f.guiShen.name, f.guiShen.ganZhi),
     posCard(posByRole["将神"], f.jiangShen.name, f.jiangShen.ganZhi),
-    posCard(posByRole["地分"], f.diFen.zhi, "地分"),
+    posCard(posByRole["地分"], f.diFen.zhi, "问事落位"),
   ].join("");
 
   const relationRows = a.relations.length
@@ -137,11 +139,12 @@ function render(chart) {
         a.points.map((pt) => "<li>" + esc(pt) + "</li>").join("") + "</ul>" +
       '<p class="disclaimer">' + esc(a.disclaimer) + "</p>" +
       '<p class="brand-line">' + esc(BRAND.label) + " · " +
-        '<a href="' + esc(BRAND.url) + '" target="_blank" rel="noopener">' + esc(BRAND.display) + "</a></p>" +
+        '<a href="' + esc(BRAND.url + "?from=pages") + '" target="_blank" rel="noopener">' + esc(BRAND.display) + "</a></p>" +
     "</div>";
 
   result.hidden = false;
   latestText = formatText(chart);
+  latestChart = chart;
   errorBox.hidden = true;
 }
 
@@ -194,6 +197,39 @@ copyBtn.addEventListener("click", async () => {
     setTimeout(() => (copyBtn.textContent = "复制文本"), 1400);
   }
 });
+
+/* 保存分享图：1080×1440 PNG，可直接发朋友圈 / 抖音 / 小红书 */
+$("#share").addEventListener("click", () => {
+  if (!latestChart) return;
+  try {
+    downloadShareCard(latestChart);
+  } catch (err) {
+    errorBox.textContent = "生成分享图失败：" + err.message;
+    errorBox.hidden = false;
+  }
+});
+
+/* 顶部「一句话装好」指令：复制到剪贴板 */
+const promptBtn = $("#copy-prompt");
+if (promptBtn) {
+  promptBtn.addEventListener("click", async () => {
+    const value = $("#prompt-text").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(value);
+      promptBtn.textContent = "已复制";
+      setTimeout(() => (promptBtn.textContent = "复制指令"), 1400);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      promptBtn.textContent = "已复制";
+      setTimeout(() => (promptBtn.textContent = "复制指令"), 1400);
+    }
+  });
+}
 
 console.log(
   "%c大六壬金口诀%c · " + BRAND.label + " " + BRAND.display,

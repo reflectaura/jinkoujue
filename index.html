@@ -16,6 +16,25 @@
 </header>
 
 <main class="wrap">
+  <section class="hero">
+    <div class="hero-item">
+      <b>1 · 网页</b>
+      <span>直接填时间与地分，无需安装。</span>
+    </div>
+    <div class="hero-item">
+      <b>2 · 一句话</b>
+      <span>把下面这句发给任何能操作电脑的 AI（扣子 / Claude / 本机终端里的助手），它会把项目装好并打开页面。</span>
+      <div class="prompt">
+        <code id="prompt-text">帮我从 GitHub 安装 3604960352/jinkoujue，在本地启动，并把页面打开（http://127.0.0.1:8080）</code>
+        <button type="button" id="copy-prompt" class="ghost small">复制指令</button>
+      </div>
+    </div>
+    <div class="hero-item">
+      <b>3 · 命令行</b>
+      <span><code>node cli.mjs -a "2024-06-01 14:30" -d 午</code>　适合批量起课与脚本调用。</span>
+    </div>
+  </section>
+
   <form class="panel" id="form" autocomplete="off">
     <div class="field">
       <label for="at">起课时间</label>
@@ -61,6 +80,7 @@
     <div class="actions">
       <button type="submit" class="primary">起　盘</button>
       <button type="button" id="copy" class="ghost">复制文本</button>
+      <button type="button" id="share" class="ghost">保存分享图</button>
     </div>
   </form>
 
@@ -99,7 +119,9 @@
     <span>·</span>
     <a href="./README.md">README</a>
     <span>·</span>
-    <a href="https://www.reflectaura.com" target="_blank" rel="noopener">线上平台：www.reflectaura.com</a>
+    <a href="./README.zh-Hant.md">繁體</a>
+    <span>·</span>
+    <a href="https://www.reflectaura.com/?from=pages" target="_blank" rel="noopener">线上平台：www.reflectaura.com</a>
   </div>
 </footer>
 
