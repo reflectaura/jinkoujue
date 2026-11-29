@@ -2,6 +2,21 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.0] - 2026-11-29
+
+### 新增
+
+- `src/api/handler.mjs`：把接口参数校验与返回格式抽成纯函数，本地 `serve.mjs` 与无服务器函数共用。
+- `api/chart.js`、`api/health.js`：Vercel 无服务器函数，部署后即得公网 `/api/chart` 与 `/api/health`（零依赖、无需构建）。
+- `docs/openapi.yaml`：OpenAPI 3.0.3 描述文件，可直接导入扣子（Coze）插件、GPTs Actions 或其它工具调用平台。
+- `docs/ai-platforms.md`：三条交付路线（网页 / 下载 / AI 平台）、下载与装 Node 的三步说明、Vercel 部署、Coze 插件与 Bot 发布、DeepSeek 工具调用示例、费用与合规。
+- 网页新增「下载与接入」区块与页脚「下载」入口，链接到 Releases 与接入文档。
+
+### 变更
+
+- 版本号 1.1.0 → 1.2.0（`package.json`、`meta.version`、`VERSION`、`/api/health`）。
+- `serve.mjs` 改为复用 `src/api/handler.mjs`，行为不变（保留 400 / 405 / CORS 与 64KB 请求体上限）。
+- `package.json` 的 `files` 增加 `api`。
 ## [1.1.0] - 2026-11-28
 
 ### 新增
@@ -40,5 +55,6 @@
 - `docs/deploy.md`：从注册账号到 Pages 上线的完整步骤（三种上传方式、token 推送、排错表、自定义域名）。
 - `docs/integration.md`：平台能力对照（DeepSeek / 豆包·扣子 / 通义 / Kimi / ChatGPT / Claude / 小程序）、工具定义 JSON、五层联调清单。
 
+[1.2.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.2.0
 [1.1.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.1.0
 [1.0.0]: https://github.com/3604960352/jinkoujue/releases/tag/v1.0.0

@@ -22,5 +22,5 @@ test("chart.branding 供 JSON 消费方使用", () => {
   const c = castChart({ at: "2024-06-01 14:30", difeng: "午" });
   assert.equal(c.branding.url, "https://www.reflectaura.com");
   assert.equal(c.branding.label, "线上排盘");
-  assert.equal(c.meta.version, "1.1.0");
+  assert.equal(c.meta.version, "1.2.0");
 });
