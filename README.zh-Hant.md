@@ -120,7 +120,7 @@ node serve.mjs 8080
 
 | 介面 | 說明 |
 |---|---|
-| `GET /api/health` | 健康檢查，回傳 `{"ok":true,"version":"1.3.1"}` |
+| `GET /api/health` | 健康檢查，回傳 `{"ok":true,"version":"1.3.2"}` |
 | `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 回傳 JSON：`{ok, chart, summary}` |
 | 同上加 `&format=text` | 直接回傳課盤純文字 |
 | `POST /api/chart` | JSON body，欄位同 CLI 參數 |
@@ -129,7 +129,7 @@ node serve.mjs 8080
 
 ### 5. 下載與接入 AI 平台
 
-- **下載離線包**：<https://github.com/reflectaura/jinkoujue/releases/latest>（`jinkoujue-v1.3.1.zip`），解壓後 `node serve.mjs`
+- **下載離線包**：<https://github.com/reflectaura/jinkoujue/releases/latest>（`jinkoujue-v1.3.2.zip`），解壓後 `node serve.mjs`
 - **部署公網介面**：倉庫自帶 `api/` 目錄，Vercel 匯入即可，得到 `/api/chart` 與 `/api/health`
 - **裝進豆包（扣子 Coze）**：把 `docs/openapi.yaml` 匯入 Coze 外掛 → 建 Bot → 發布到豆包
 - **接進 DeepSeek**：開放平台 API 工具呼叫可以；網頁版 / App 不支援裝外掛

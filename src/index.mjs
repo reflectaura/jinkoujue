@@ -14,4 +14,4 @@ export * from "./core/ganzhi.mjs";
 export * from "./astro/sun.mjs";
 export * from "./astro/terms.mjs";
 export * from "./astro/julian.mjs";
-export const VERSION = "1.3.1";
+export const VERSION = "1.3.2";

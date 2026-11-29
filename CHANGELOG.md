@@ -2,6 +2,17 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.2] - 2026-11-29
+
+### 新增
+
+- 自检 12 项 → 13 项：新增「本地服务启停」——自动挑一个空闲端口拉起 `serve.mjs`，校验首页、`/api/health`、`/api/chart` 后退出，等于每次自检都把一句话安装的链路走一遍。
+
+### 变更
+
+- 一句话安装补前提与实测：网页 hero 第二格与 README 均注明「需要 Node.js 18+、零依赖、不需要 `npm install`」，并写出 AI 实际执行的三步与耗时（clone 约 2 秒 / 630 KB / 48 个文件，启动约 1 秒）。
+- `serve.mjs` 端口被占用时打印中文提示与换端口命令（`node serve.mjs 8081`）后以退出码 1 结束，不再输出堆栈。
+- 版本号 1.3.1 → 1.3.2。
 ## [1.3.1] - 2026-11-29
 
 ### 变更
@@ -10,6 +21,7 @@
 - 提交作者统一为 `ReflectAura <362329406+reflectaura@users.noreply.github.com>`（保留原始提交时间）。
 - 文档、网页、脚本里的 49 处旧用户名全部替换；新增 `scripts/rename-owner.mjs`，以后换名字一条命令搞定（`--check` 只统计）。
 - 版本号 1.3.0 → 1.3.1。
+
 ## [1.3.0] - 2026-11-29
 
 ### 新增
@@ -80,6 +92,7 @@
 - `docs/deploy.md`：从注册账号到 Pages 上线的完整步骤（三种上传方式、token 推送、排错表、自定义域名）。
 - `docs/integration.md`：平台能力对照（DeepSeek / 豆包·扣子 / 通义 / Kimi / ChatGPT / Claude / 小程序）、工具定义 JSON、五层联调清单。
 
+[1.3.2]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.3.2
 [1.3.1]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.3.1
 [1.3.0]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.3.0
 [1.2.0]: https://github.com/reflectaura/jinkoujue/releases/tag/v1.2.0

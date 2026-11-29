@@ -40,7 +40,7 @@ https://github.com/reflectaura/jinkoujue/releases/latest
 
 页面底部 **Assets**（附件）里有：
 
-- `jinkoujue-v1.3.1.zip`：完整离线包（推荐给客户）
+- `jinkoujue-v1.3.2.zip`：完整离线包（推荐给客户）
 - `Source code (zip)`：GitHub 自动生成的源码包，内容一样，只是多一层目录
 
 ### 2.2 客户拿到 zip 之后（三步）

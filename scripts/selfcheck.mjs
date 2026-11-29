@@ -141,6 +141,48 @@ check("分享图版式", () => {
   }
   return ops.length + " 条指令 / " + SHARE_WIDTH + "×" + SHARE_HEIGHT;
 });
+async function checkServer() {
+  const { spawn } = await import("node:child_process");
+  const { createServer } = await import("node:net");
+  const { fileURLToPath } = await import("node:url");
+  const { dirname, join } = await import("node:path");
+  const root = dirname(dirname(fileURLToPath(import.meta.url)));
+  const port = await new Promise((resolve, reject) => {
+    const probe = createServer();
+    probe.once("error", reject);
+    probe.listen(0, "127.0.0.1", () => {
+      const picked = probe.address().port;
+      probe.close(() => resolve(picked));
+    });
+  });
+  const child = spawn(process.execPath, [join(root, "serve.mjs"), String(port)], { cwd: root });
+  let output = "";
+  child.stdout.on("data", (d) => { output += d; });
+  child.stderr.on("data", (d) => { output += d; });
+  try {
+    const deadline = Date.now() + 8000;
+    while (!output.includes("http://") && Date.now() < deadline) await new Promise((r) => setTimeout(r, 100));
+    if (!output.includes("http://")) throw new Error("服务未启动：" + output.trim());
+    const base = "http://127.0.0.1:" + port;
+    const health = await fetch(base + "/api/health").then((r) => r.json());
+    if (!health.ok) throw new Error("/api/health 异常");
+    const page = await fetch(base + "/").then((r) => r.text());
+    if (!page.includes("金口诀")) throw new Error("首页内容异常");
+    const chart = await fetch(base + "/api/chart?at=2024-06-01%2014:30&difeng=午").then((r) => r.json());
+    if (!chart.ok) throw new Error("/api/chart 异常：" + JSON.stringify(chart).slice(0, 80));
+    return "端口 " + port + " · 首页与接口正常（v" + health.version + "）";
+  } finally {
+    child.kill();
+  }
+}
+
+try {
+  results.push({ ok: true, name: "本地服务启停", detail: await checkServer() });
+} catch (err) {
+  failed += 1;
+  results.push({ ok: false, name: "本地服务启停", detail: err.message });
+}
+
 // ── 报告 ────────────────────────────────────────────────────
 const pad = (s, n) => {
   let w = 0;

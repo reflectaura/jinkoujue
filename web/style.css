@@ -203,6 +203,7 @@ ul.points li { margin: 6px 0; }
 }
 .hero-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .hero-item b { color: var(--ink); font-weight: 600; letter-spacing: 0.08em; min-width: 5.5em; }
+.hint { width: 100%; margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .prompt {
   flex: 1 1 100%;
   display: flex;

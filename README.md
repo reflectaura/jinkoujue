@@ -32,6 +32,10 @@
 ```
 
 > 收到这句的 AI 会自行 clone 仓库、检查 Node 版本、启动本地服务，不需要使用者懂 git。手动安装步骤见下面「快速开始」。
+>
+> **它实际会做的事**：`git clone --depth 1`（约 630 KB、48 个文件，约 2 秒）→ `node serve.mjs 8080`（约 1 秒）→ 浏览器打开 `http://127.0.0.1:8080`。前提只有一条：电脑装好 **Node.js 18+**；项目零依赖，**不需要 `npm install`**。
+>
+> 已实测：首页、`/src/index.mjs`、`/web/share.js`、`/api/health`、`/api/chart` 全部 200，课盘与命令行输出一致。端口 8080 被占用时服务会直接提示换端口（`node serve.mjs 8081`），不再抛一堆堆栈。
 
 ## 为什么不是又一个排盘网页
 
@@ -136,7 +140,7 @@ node serve.mjs 8080
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.3.1"}` |
+| `GET /api/health` | 健康检查，返回 `{"ok":true,"version":"1.3.2"}` |
 | `GET /api/chart?at=2024-06-01%2014:30&difeng=午` | 返回 JSON：`{ok, chart, summary}` |
 | 同上加 `&format=text` | 直接返回课盘纯文本 |
 | `POST /api/chart` | JSON body，字段同 CLI 参数 |
@@ -153,7 +157,7 @@ curl "http://127.0.0.1:8080/api/chart?at=2003-12-30%2011:20&difeng=酉&format=te
 
 ### 5. 下载与接入 AI 平台
 
-- **下载离线包**：<https://github.com/reflectaura/jinkoujue/releases/latest>（`jinkoujue-v1.3.1.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
+- **下载离线包**：<https://github.com/reflectaura/jinkoujue/releases/latest>（`jinkoujue-v1.3.2.zip`），解压后 `node serve.mjs`，浏览 <http://127.0.0.1:8080>
 - **部署公网接口**：仓库自带 `api/` 目录，Vercel 导入即可，得到 `/api/chart` 与 `/api/health`
 - **装进豆包（扣子 Coze）**：把 `docs/openapi.yaml` 导入 Coze 插件 → 建 Bot → 发布到豆包
 - **接进 DeepSeek**：开放平台 API 工具调用可以；网页版 / App 不支持装插件
@@ -268,7 +272,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 │   ├── app.js              # 表单 → 起课 → 渲染
 │   └── share.js            # 分享图版式（纯函数）+ canvas 绘制
 ├── scripts
-│   ├── selfcheck.mjs       # 一键自检（12 项）
+│   ├── selfcheck.mjs       # 一键自检（13 项，含本地服务启停）
 │   └── setup-repo.mjs      # 把占位用户名换成你自己的
 ├── test                    # node:test 单元测试（含分享图版式断言）
 ├── docs
@@ -291,7 +295,7 @@ $ node cli.mjs -a "2003-12-30 11:20" -d 酉
 node scripts/selfcheck.mjs
 ```
 
-覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出、线上平台署名、分享图排版，共 12 项。
+覆盖运行环境、日柱锚点、节气时刻、均时差、经典课例、口诀两例、真太阳时、子初换日、文本输出、线上平台署名、分享图排版、本地服务启停，共 13 项。
 
 单元测试：
 

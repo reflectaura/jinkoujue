@@ -235,7 +235,7 @@ node test/branding.test.mjs
 
 ## 6. 验收清单（逐条打勾）
 
-- [ ] `node scripts/selfcheck.mjs` → 11 项全 ✔，退出码 0
+- [ ] `node scripts/selfcheck.mjs` → 13 项全 ✔，退出码 0
 - [ ] `node test/branding.test.mjs` → 3 项通过
 - [ ] `https://你的用户名.github.io/jinkoujue/` 打开有课盘，页面底部有站点链接
 - [ ] 网页「复制文本」最后一行是「· 线上排盘 www.reflectaura.com」，再下一行才是免责声明

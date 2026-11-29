@@ -140,3 +140,13 @@ server.listen(port, host, () => {
   }
   console.log("按 Ctrl+C 停止");
 });
+
+server.on("error", (err) => {
+  if (err && err.code === "EADDRINUSE") {
+    console.error("端口 " + port + " 已被占用。换一个端口再试：");
+    console.error("  node serve.mjs " + (port + 1));
+    console.error("想看谁占了（Windows）：netstat -ano | findstr :" + port);
+    process.exit(1);
+  }
+  throw err;
+});
