@@ -1,0 +1,153 @@
+openapi: 3.0.3
+info:
+  title: 金口诀起盘 API
+  version: 1.2.0
+  description: |
+    大六壬金口诀起课接口：给定时间与地分，返回四柱、月将、贵神、将神、人元与六亲旺衰分析。
+    时间按东八区（北京时间）解释，自动换算真太阳时。
+
+    使用前把 servers.url 换成你自己的域名（部署方式见 docs/ai-platforms.md），
+    再整体粘贴到扣子（Coze）插件、GPTs Actions 或 MCP 工具定义里即可。
+servers:
+  - url: https://your-app.vercel.app
+    description: 替换成你部署后的域名
+paths:
+  /api/health:
+    get:
+      operationId: health
+      summary: 健康检查
+      responses:
+        "200":
+          description: 服务正常
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  service: { type: string }
+                  version: { type: string }
+  /api/chart:
+    get:
+      operationId: castChartGet
+      summary: 起一局金口诀（按时间与地分排四课）
+      description: AI 平台调用本工具时，禁止自行推算四柱与将神，必须使用本接口返回值。
+      parameters:
+        - name: at
+          in: query
+          required: true
+          description: 起课时间，格式 YYYY-MM-DD HH:mm，按东八区解释
+          schema: { type: string, example: "2024-06-01 14:30" }
+        - name: difeng
+          in: query
+          required: true
+          description: 地分，十二地支之一（子丑寅卯辰巳午未申酉戌亥）
+          schema:
+            type: string
+            enum: [子, 丑, 寅, 卯, 辰, 巳, 午, 未, 申, 酉, 戌, 亥]
+            example: 午
+        - name: lon
+          in: query
+          required: false
+          description: 东经经度，给出则换算真太阳时；不填按北京时间
+          schema: { type: number, example: 116.4 }
+        - name: tz
+          in: query
+          required: false
+          description: 时区偏移，默认 8
+          schema: { type: number, example: 8 }
+        - name: mode
+          in: query
+          required: false
+          description: 月将取法：zhongqi 太阳过宫（默认）| liuhe 月建六合
+          schema: { type: string, enum: [zhongqi, liuhe], default: zhongqi }
+        - name: daynight
+          in: query
+          required: false
+          description: 昼夜判断：auto（卯至申为昼）| day | night
+          schema: { type: string, enum: [auto, day, night], default: auto }
+        - name: format
+          in: query
+          required: false
+          description: 返回格式：json（默认）或 text（课盘纯文本）
+          schema: { type: string, enum: [json, text], default: json }
+      responses:
+        "200":
+          description: 起课结果
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChartResult" }
+        "400":
+          description: 参数错误
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    post:
+      operationId: castChart
+      summary: 起一局金口诀（JSON 请求体）
+      description: 适合 function calling / 工具调用。字段与查询串一致。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [at, difeng]
+              properties:
+                at: { type: string, description: "起课时间 YYYY-MM-DD HH:mm", example: "2024-06-01 14:30" }
+                difeng: { type: string, description: 地分地支, example: 午 }
+                longitude: { type: number, description: 东经经度, example: 116.4 }
+                tzOffset: { type: number, description: "时区偏移，默认 8", example: 8 }
+                monthGeneralMode: { type: string, enum: [zhongqi, liuhe] }
+                dayNight: { type: string, enum: [auto, day, night] }
+                number: { type: integer, description: "报数 1-12，填了则覆盖地分" }
+      responses:
+        "200":
+          description: 起课结果
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChartResult" }
+        "400":
+          description: 参数错误
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        ok: { type: boolean, example: false }
+        error: { type: string, example: "缺少 difeng（地分）" }
+    Pillar:
+      type: object
+      properties:
+        name: { type: string, example: 丁丑 }
+        gan: { type: string, example: 丁 }
+        zhi: { type: string, example: 丑 }
+    ChartResult:
+      type: object
+      properties:
+        ok: { type: boolean }
+        summary: { type: string, description: 中文课盘纯文本，可直接展示给用户 }
+        chart:
+          type: object
+          description: 完整课盘对象，字段说明见 README「起课示例」
+          properties:
+            pillars:
+              type: object
+              properties:
+                year: { $ref: "#/components/schemas/Pillar" }
+                month: { $ref: "#/components/schemas/Pillar" }
+                day: { $ref: "#/components/schemas/Pillar" }
+                hour: { $ref: "#/components/schemas/Pillar" }
+            monthGeneral: { type: object, description: 月将，含 zhi/name/text }
+            four:
+              type: object
+              description: 四位：renYuan 人元 / guiShen 贵神 / jiangShen 将神 / diFen 地分
+              properties:
+                renYuan: { type: object }
+                guiShen: { type: object }
+                jiangShen: { type: object }
+                diFen: { type: object }
+            analysis: { type: object, description: 六亲、旺衰、神煞、要点 }

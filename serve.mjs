@@ -19,9 +19,8 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { castChart } from "./src/core/chart.mjs";
-import { formatText } from "./src/core/format.mjs";
 import { VERSION } from "./src/index.mjs";
+import { CORS, handleChartRequest, handleHealth } from "./src/api/handler.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const port = Number(process.argv[2] ?? process.env.PORT ?? 8080);
@@ -39,11 +38,6 @@ const MIME = {
   ".ico": "image/x-icon",
 };
 
-const CORS = {
-  "access-control-allow-origin": "*",
-  "access-control-allow-headers": "content-type",
-  "access-control-allow-methods": "GET, POST, OPTIONS",
-};
 
 function json(res, status, payload) {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8", ...CORS });
@@ -68,37 +62,13 @@ function readBody(req, limit = 65536) {
   });
 }
 
-/** 查询串 / JSON 体 → castChart 入参 */
-function toInput(params) {
-  const input = { at: params.at, difeng: params.difeng };
-  if (!input.at) throw new Error("缺少 at（起课时间）");
-  if (input.difeng === undefined || input.difeng === "") throw new Error("缺少 difeng（地分）");
-
-  const lon = params.lon ?? params.longitude;
-  if (lon !== undefined && lon !== "") input.longitude = Number(lon);
-  if (params.tz !== undefined && params.tz !== "") input.tzOffset = Number(params.tz);
-  if (params.mode) input.monthGeneralMode = String(params.mode);
-  if (params.general) input.monthGeneral = String(params.general);
-  if (params.daynight) {
-    const v = String(params.daynight);
-    input.dayNight = v === "day" || v === "night" ? v : "auto";
-  }
-  const num = params.number;
-  if (num !== undefined && num !== "") input.difeng = Number(num);
-  return input;
-}
-
-function handleChart(params, format) {
-  const chart = castChart(toInput(params));
-  if (format === "text") return chart;
-  return chart;
-}
-
 async function serveApi(req, res, url) {
   const format = (url.searchParams.get("format") || "json").toLowerCase();
 
   if (url.pathname === "/api/health") {
-    json(res, 200, { ok: true, service: "jinkoujue", version: VERSION });
+    const out = handleHealth(VERSION);
+    res.writeHead(out.status, { "content-type": out.contentType, ...CORS });
+    res.end(out.body);
     return;
   }
 
@@ -117,17 +87,9 @@ async function serveApi(req, res, url) {
     return;
   }
 
-  try {
-    const chart = handleChart(params, format);
-    if (format === "text") {
-      res.writeHead(200, { "content-type": "text/plain; charset=utf-8", ...CORS });
-      res.end(formatText(chart));
-      return;
-    }
-    json(res, 200, { ok: true, chart, summary: formatText(chart) });
-  } catch (err) {
-    json(res, 400, { ok: false, error: err.message });
-  }
+  const out = handleChartRequest({ method: req.method, params, format });
+  res.writeHead(out.status, { "content-type": out.contentType, ...CORS });
+  res.end(out.body);
 }
 
 async function serveStatic(req, res, url) {
